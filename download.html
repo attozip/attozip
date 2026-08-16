@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>BlinkChat · Download</title>
+    <link rel="icon" type="image/webp" href="/favicon.webp" />
+
+    <!-- Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg: #fff;
+        --text: #000;
+        --muted: #6e6e73;
+        --border: #dcdcdc;
+      }
+
+      /* =========================================
+     RESET
+  ========================================= */
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+      }
+
+      html,
+      body {
+        width: 100%;
+        min-height: 100%;
+
+        background: var(--bg);
+        color: var(--text);
+
+        overscroll-behavior: none;
+      }
+
+      body {
+        overflow-x: hidden;
+        overflow-y: auto;
+      }
+
+      /* =========================================
+     PAGE
+  ========================================= */
+
+      .page {
+        width: 100%;
+        min-height: 100vh;
+
+        padding: 100px 60px 100px;
+
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* =========================================
+     HEADER
+  ========================================= */
+
+      .header {
+        width: 100%;
+        max-width: 900px;
+
+        margin: 0 auto;
+
+        text-align: center;
+      }
+
+      .header h1 {
+        margin-bottom: 18px;
+
+        font-size: 58px;
+        font-weight: 300;
+
+        letter-spacing: -3px;
+        line-height: 1;
+      }
+
+      .header p {
+        max-width: 650px;
+
+        margin: 0 auto;
+
+        color: var(--muted);
+
+        font-size: 16px;
+        line-height: 1.7;
+      }
+
+      /* =========================================
+     FEATURE
+  ========================================= */
+
+      .features {
+        width: 100%;
+        max-width: 1300px;
+
+        margin: auto;
+
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+
+        gap: 32px;
+      }
+
+      /* =========================================
+     IMAGE
+  ========================================= */
+
+      .feature-image {
+        width: 100%;
+        max-width: 160px;
+
+        aspect-ratio: 1 / 1;
+
+        margin: 0 auto 28px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .feature-image img {
+        width: 100%;
+        height: 100%;
+
+        display: block;
+
+        object-fit: contain;
+      }
+
+      /* =========================================
+     CONTENT
+  ========================================= */
+
+      .feature h2 {
+        margin-bottom: 10px;
+
+        font-size: 18px;
+        font-weight: 500;
+
+        letter-spacing: -0.3px;
+        line-height: 1.3;
+
+        text-align: center;
+      }
+
+      .feature p {
+        color: var(--muted);
+
+        font-size: 13px;
+        line-height: 1.65;
+
+        text-align: center;
+      }
+
+      /* =========================================
+     DOWNLOAD
+  ========================================= */
+
+      .download-wrapper {
+        margin-top: 70px;
+
+        display: flex;
+        justify-content: center;
+      }
+
+      .download {
+        height: 54px;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 0 30px;
+
+        border-radius: 999px;
+
+        background: var(--text);
+        color: var(--bg);
+
+        font-size: 15px;
+        font-weight: 500;
+
+        text-decoration: none;
+
+        transition:
+          opacity 0.2s ease,
+          transform 0.2s ease;
+      }
+
+      .download:hover {
+        opacity: 0.85;
+      }
+
+      .download {
+        gap: 10px;
+      }
+
+      .download svg {
+        width: 22px;
+        height: 22px;
+        flex-shrink: 0;
+      }
+
+      /* =========================================
+   TABLET
+========================================= */
+
+      @media (max-width: 1100px) {
+        .page {
+          min-height: 100vh;
+
+          padding: 70px 40px 80px;
+        }
+
+        .header {
+          max-width: 760px;
+        }
+
+        .header h1 {
+          font-size: 52px;
+          letter-spacing: -2.8px;
+        }
+
+        .header p {
+          max-width: 600px;
+          font-size: 15px;
+        }
+
+        .features {
+          max-width: 900px;
+
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+
+          gap: 56px 32px;
+
+          margin-top: 80px;
+        }
+
+        .feature-image {
+          max-width: 150px;
+          margin-bottom: 24px;
+        }
+
+        .feature h2 {
+          font-size: 17px;
+        }
+
+        .feature p {
+          font-size: 13px;
+        }
+
+        .download-wrapper {
+          margin-top: 70px;
+
+          gap: 20px;
+        }
+      }
+
+      /* =========================================
+   MOBILE
+========================================= */
+
+      @media (max-width: 700px) {
+        .page {
+          min-height: 100vh;
+
+          padding: 52px 28px 70px;
+        }
+
+        /* =========================
+     HEADER
+  ========================= */
+
+        .header {
+          width: 100%;
+          max-width: 520px;
+
+          margin: 0 auto;
+
+          text-align: center;
+        }
+
+        .header h1 {
+          margin-bottom: 18px;
+
+          font-size: 42px;
+          font-weight: 300;
+
+          letter-spacing: -2.3px;
+          line-height: 1.05;
+        }
+
+        .header p {
+          max-width: 440px;
+
+          font-size: 15px;
+          line-height: 1.65;
+        }
+
+        /* =========================
+     FEATURES
+  ========================= */
+
+        .features {
+          width: 100%;
+          max-width: 520px;
+
+          margin: 64px auto 0;
+
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+
+          column-gap: 26px;
+          row-gap: 58px;
+        }
+
+        .feature-image {
+          width: 100%;
+          max-width: 140px;
+
+          margin: 0 auto 22px;
+        }
+
+        .feature h2 {
+          margin-bottom: 8px;
+
+          font-size: 16px;
+          line-height: 1.3;
+        }
+
+        .feature p {
+          font-size: 12.5px;
+          line-height: 1.6;
+        }
+
+        /* =========================
+     DOWNLOAD
+  ========================= */
+
+        .download-wrapper {
+          width: 100%;
+          max-width: 340px;
+
+          margin: 68px auto 0;
+
+          display: flex;
+          flex-direction: column;
+          align-items: stretch;
+
+          gap: 14px;
+        }
+
+        .download {
+          width: 100%;
+          height: 52px;
+
+          padding: 0 24px;
+
+          font-size: 14px;
+        }
+      }
+
+      /* =========================================
+   SMALL MOBILE
+========================================= */
+
+      @media (max-width: 480px) {
+        .page {
+          padding: 42px 24px 60px;
+        }
+
+        /* =========================
+     HEADER
+  ========================= */
+
+        .header {
+          max-width: 360px;
+        }
+
+        .header h1 {
+          margin-bottom: 16px;
+
+          font-size: 38px;
+          letter-spacing: -2px;
+        }
+
+        .header p {
+          font-size: 14px;
+          line-height: 1.65;
+        }
+
+        /* =========================
+     FEATURES
+  ========================= */
+
+        .features {
+          max-width: 330px;
+
+          grid-template-columns: 1fr;
+
+          gap: 64px;
+
+          margin-top: 58px;
+        }
+
+        .feature-image {
+          max-width: 150px;
+
+          margin-bottom: 22px;
+        }
+
+        .feature h2 {
+          font-size: 17px;
+        }
+
+        .feature p {
+          font-size: 13px;
+        }
+
+        /* =========================
+     DOWNLOAD
+  ========================= */
+
+        .download-wrapper {
+          max-width: 300px;
+
+          margin-top: 70px;
+
+          gap: 14px;
+        }
+
+        .download {
+          height: 52px;
+
+          font-size: 14px;
+        }
+      }
+
+      /* =========================================
+   VERY SMALL PHONES
+========================================= */
+
+      @media (max-width: 380px) {
+        .page {
+          padding: 36px 20px 52px;
+        }
+
+        .header {
+          max-width: 320px;
+        }
+
+        .header h1 {
+          font-size: 35px;
+          letter-spacing: -1.8px;
+        }
+
+        .header p {
+          font-size: 13.5px;
+        }
+
+        .features {
+          max-width: 300px;
+
+          gap: 58px;
+
+          margin-top: 52px;
+        }
+
+        .feature-image {
+          max-width: 140px;
+        }
+
+        .feature h2 {
+          font-size: 16px;
+        }
+
+        .feature p {
+          font-size: 12.5px;
+        }
+
+        .download-wrapper {
+          max-width: 280px;
+
+          margin-top: 62px;
+        }
+
+        .download {
+          height: 50px;
+
+          font-size: 13.5px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="page">
+      <!-- =====================================
+         HEADER
+    ====================================== -->
+
+      <header class="header">
+        <h1>Compression in every bit.</h1>
+
+        <p>
+          Advanced lossless technology built around the way you store your
+          files.
+        </p>
+      </header>
+
+      <!-- =====================================
+         FEATURES
+    ====================================== -->
+
+      <section class="features">
+        <!-- FEATURE 1 -->
+
+        <article class="feature">
+          <div class="feature-image">
+            <img src="https://res.cloudinary.com/dmlq7npfu/image/upload/v1786895319/Perpetual_Lossless_gifz0r.webp" alt="Perpetual Lossless" loading="lazy" decoding="async" />
+          </div>
+
+          <h2>Perpetual Lossless</h2>
+
+          <p>Store images without quality loss.</p>
+        </article>
+
+        <!-- FEATURE 2 -->
+
+        <article class="feature">
+          <div class="feature-image">
+            <img src="https://res.cloudinary.com/dmlq7npfu/image/upload/v1786895319/Huge_Savings_k2xxos.webp" alt="Huge Savings" loading="lazy" decoding="async" />
+          </div>
+
+          <h2>Huge Savings</h2>
+
+          <p>Save up to 80% storage space.</p>
+        </article>
+
+        <!-- FEATURE 3 -->
+
+        <article class="feature">
+          <div class="feature-image">
+            <img src="https://res.cloudinary.com/dmlq7npfu/image/upload/v1786895319/Fast_bvlnjv.webp" alt="Fast Processing" loading="lazy" decoding="async" />
+          </div>
+
+          <h2>Fast Processing</h2>
+
+          <p>Process files in under a second.</p>
+        </article>
+
+        <!-- FEATURE 4 -->
+
+        <article class="feature">
+          <div class="feature-image">
+            <img src="https://res.cloudinary.com/dmlq7npfu/image/upload/v1786895320/Secure_p3dzx9.webp" alt="Local Processing" loading="lazy" decoding="async" />
+          </div>
+
+          <h2>Private Processing</h2>
+
+          <p>Everything stays processed locally.</p>
+        </article>
+
+        <!-- FEATURE 5 -->
+
+        <article class="feature">
+          <div class="feature-image">
+            <img src="https://res.cloudinary.com/dmlq7npfu/image/upload/v1786895319/AI_Enhancer_mfhidf.webp" alt="AI Enhancer" loading="lazy" decoding="async" />
+          </div>
+
+          <h2>Fully Automatic</h2>
+
+          <p>Compress images with ease.</p>
+        </article>
+      </section>
+
+      <!-- =====================================
+         DOWNLOAD
+    ====================================== -->
+
+      <div class="download-wrapper">
+        <a
+          href="#"
+          class="download"
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              d="M3 5.2 10.2 4.2v7.1H3V5.2Zm8.2-1.15L21 2.5v8.8h-9.8V4.05ZM3 12.7h7.2v7.1L3 18.8v-6.1Zm8.2 0H21v8.8l-9.8-1.55V12.7Z"
+            />
+          </svg>
+          <span>Download for Windows</span>
+        </a>
+      </div>
+    </main>
+  </body>
+</html>
