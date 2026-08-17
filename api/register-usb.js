@@ -6,7 +6,7 @@ export default async function handler(req, res) {
     }
 
     try {
-        const { usb_id } = req.body ?? {};
+        const { action, usb_id } = req.body ?? {};
 
         if (
             typeof usb_id !== "string" ||
@@ -27,37 +27,92 @@ export default async function handler(req, res) {
             });
         }
 
-        const response = await fetch(
-            `${supabaseUrl}/rest/v1/usb_drives`,
-            {
-                method: "POST",
-                headers: {
-                    "apikey": supabaseKey,
-                    "Authorization": `Bearer ${supabaseKey}`,
-                    "Content-Type": "application/json",
-                    "Prefer":
-                        "resolution=ignore-duplicates,return=minimal"
-                },
-                body: JSON.stringify({
-                    usb_id
-                })
+        const headers = {
+            "apikey": supabaseKey,
+            "Authorization": `Bearer ${supabaseKey}`,
+            "Content-Type": "application/json"
+        };
+
+        // =========================================================
+        // CHECK
+        // =========================================================
+
+        if (action === "check") {
+            const url =
+                `${supabaseUrl}/rest/v1/usb_drives` +
+                `?select=usb_id&usb_id=eq.${encodeURIComponent(usb_id)}`;
+
+            const response = await fetch(url, {
+                method: "GET",
+                headers
+            });
+
+            const body = await response.text();
+
+            if (!response.ok) {
+                return res.status(response.status).json({
+                    error: "Supabase request failed",
+                    details: body
+                });
             }
-        );
 
-        const body = await response.text();
+            let data;
 
-        if (!response.ok) {
-            return res.status(response.status).json({
-                error: "Supabase request failed",
-                details: body
+            try {
+                data = JSON.parse(body);
+            }
+            catch {
+                return res.status(500).json({
+                    error: "Invalid Supabase response"
+                });
+            }
+
+            return res.status(200).json({
+                registered: Array.isArray(data) && data.length > 0
             });
         }
 
-        return res.status(200).json({
-            success: true
+        // =========================================================
+        // REGISTER
+        // =========================================================
+
+        if (action === "register") {
+            const response = await fetch(
+                `${supabaseUrl}/rest/v1/usb_drives`,
+                {
+                    method: "POST",
+                    headers: {
+                        ...headers,
+                        "Prefer":
+                            "resolution=ignore-duplicates,return=minimal"
+                    },
+                    body: JSON.stringify({
+                        usb_id
+                    })
+                }
+            );
+
+            const body = await response.text();
+
+            if (!response.ok) {
+                return res.status(response.status).json({
+                    error: "Supabase request failed",
+                    details: body
+                });
+            }
+
+            return res.status(200).json({
+                success: true
+            });
+        }
+
+        return res.status(400).json({
+            error: "Invalid action"
         });
     }
     catch (error) {
+        console.error(error);
+
         return res.status(500).json({
             error: "Internal server error"
         });
