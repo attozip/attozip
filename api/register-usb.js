@@ -9,22 +9,25 @@ export default async function handler(req, res) {
         const { action, usb_id } = req.body ?? {};
 
         // =========================================================
-        // Normalize USB ID
+        // Validate USB ID
+        // No trimming
+        // No upper/lower case conversion
+        // No normalization
         // =========================================================
 
-        const normalizedUsbId =
-            typeof usb_id === "string"
-                ? usb_id.trim().toUpperCase()
-                : "";
-
         if (
-            normalizedUsbId.length < 1 ||
-            normalizedUsbId.length > 500
+            typeof usb_id !== "string" ||
+            usb_id.length < 1 ||
+            usb_id.length > 500
         ) {
             return res.status(400).json({
                 error: "Invalid usb_id"
             });
         }
+
+        // =========================================================
+        // Supabase configuration
+        // =========================================================
 
         const supabaseUrl =
             process.env.SUPABASE_URL;
@@ -52,9 +55,7 @@ export default async function handler(req, res) {
             const url =
                 `${supabaseUrl}/rest/v1/usb_drives` +
                 `?select=usb_id` +
-                `&usb_id=eq.${encodeURIComponent(
-                    normalizedUsbId
-                )}`;
+                `&usb_id=eq.${encodeURIComponent(usb_id)}`;
 
             const response = await fetch(url, {
                 method: "GET",
@@ -111,7 +112,7 @@ export default async function handler(req, res) {
                         },
 
                         body: JSON.stringify({
-                            usb_id: normalizedUsbId
+                            usb_id: usb_id
                         })
                     }
                 );
@@ -135,7 +136,7 @@ export default async function handler(req, res) {
         }
 
         // =========================================================
-        // INVALID ACTION
+        // Invalid action
         // =========================================================
 
         return res.status(400).json({
