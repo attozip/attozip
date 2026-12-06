@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="robots" content="index,follow">
+  <meta name="description" content="Attozip Terms of Service covering website use, accounts, software licences, purchases and related services.">
+  <link rel="canonical" href="https://attozip.com/terms.html">
+  <title>Terms of Service — Attozip</title>
+  <script>
+  (() => {
+    let preference = 'dark';
+    try {
+      const saved = localStorage.getItem('attozip-theme');
+      if (saved === 'system' || saved === 'light' || saved === 'dark') preference = saved;
+    } catch (_) { }
+
+    const media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    const resolve = () => preference === 'system' ? (media && media.matches ? 'dark' : 'light') : preference;
+    document.documentElement.dataset.themePreference = preference;
+    document.documentElement.dataset.theme = resolve();
+
+    if (media && media.addEventListener) {
+      media.addEventListener('change', () => {
+        if (preference === 'system') document.documentElement.dataset.theme = resolve();
+      });
+    }
+    window.addEventListener('storage', event => {
+      if (event.key !== 'attozip-theme') return;
+      const saved = event.newValue;
+      preference = ['system', 'light', 'dark'].includes(saved) ? saved : 'dark';
+      document.documentElement.dataset.themePreference = preference;
+      document.documentElement.dataset.theme = resolve();
+    });
+  })();
+</script>
+  <style>
+  @import url('https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,100..1000&display=swap');
+  :root {
+    color-scheme: light;
+    --page: #ffffff;
+    --ink: #202124;
+    --body: #3c4043;
+    --muted: #6b7075;
+    --line: #e5e7eb;
+    --link: #1a73e8;
+    --focus: #1a73e8;
+    --content-width: 760px;
+    font-family: "Google Sans Flex", "Google Sans", Arial, Helvetica, sans-serif;
+  }
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #000000;
+    --ink: #f1f3f4;
+    --body: #c4c7c5;
+    --muted: #92979c;
+    --line: #292929;
+    --link: #8ab4f8;
+    --focus: #8ab4f8;
+  }
+  * { box-sizing: border-box; }
+  html { min-height: 100%; background: var(--page); scroll-behavior: smooth; }
+  body {
+    min-height: 100vh;
+    margin: 0;
+    background: var(--page);
+    color: var(--body);
+    font-size: 16px;
+    line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  a { color: var(--link); text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: 2px; }
+  .site-header {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 0 max(28px, calc((100vw - 1120px) / 2));
+    border-bottom: 1px solid var(--line);
+  }
+  .brand { display: inline-flex; align-items: center; text-decoration: none; }
+  .brand img { display: block; width: auto; height: 28px; max-width: 160px; object-fit: contain; }
+  .back-link { color: var(--body); font-size: 14px; font-weight: 500; text-decoration: none; }
+  .back-link:hover { color: var(--ink); }
+  main { width: min(var(--content-width), calc(100% - 48px)); margin: 0 auto; padding: 76px 0 104px; }
+  h1 { margin: 0; color: var(--ink); font-size: clamp(34px, 5vw, 44px); line-height: 1.12; font-weight: 500; letter-spacing: -1.4px; }
+  .updated { margin: 14px 0 42px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+  .intro { margin: 0 0 38px; color: var(--body); font-size: 17px; line-height: 1.7; }
+  section { margin: 0 0 32px; }
+  h2 { margin: 0 0 10px; color: var(--ink); font-size: 20px; line-height: 1.35; font-weight: 550; letter-spacing: -.25px; }
+  p { margin: 0 0 12px; }
+  ul { margin: 8px 0 14px; padding-left: 22px; }
+  li { padding-left: 4px; margin: 5px 0; }
+  strong { color: var(--ink); font-weight: 600; }
+  .site-footer {
+    width: min(var(--content-width), calc(100% - 48px));
+    margin: 0 auto;
+    padding: 22px 0 30px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px 24px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .footer-links { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .footer-links a { color: var(--body); text-decoration: none; }
+  .footer-links a[aria-current="page"] { color: var(--ink); }
+  @media (max-width: 600px) {
+    .site-header { min-height: 64px; padding-inline: 20px; }
+    .brand img { height: 25px; }
+    main { width: calc(100% - 40px); padding: 52px 0 72px; }
+    .updated { margin-bottom: 32px; }
+    .intro { font-size: 16px; }
+    .site-footer { width: calc(100% - 40px); align-items: flex-start; flex-direction: column; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Attozip home">
+      <img src="https://res.cloudinary.com/dmlq7npfu/image/upload/v1796526340/logo_lksydx.avif" alt="Attozip">
+    </a>
+    <a class="back-link" href="index.html">Back to Attozip</a>
+  </header>
+
+  <main>
+    <h1>Terms of Service</h1>
+    <p class="updated">Last updated: December 6, 2026</p>
+    <p class="intro">These terms apply when you visit the Attozip website, create an Attozip account, purchase a licence, or use Attozip software and related services. By using them, you agree to these terms.</p>
+
+    <section>
+      <h2>1. About Attozip</h2>
+      <p>Attozip is operated by <strong>Attozip Compression Technology Private Limited</strong> ("Attozip", "we", "us" or "our"). These terms cover our website, Attozip Studio, account services, downloads, licences and related features.</p>
+    </section>
+
+    <section>
+      <h2>2. Accounts and security</h2>
+      <p>You must provide accurate account information and keep your sign-in details secure. You are responsible for activity carried out through your account. Tell us promptly if you believe your account has been accessed without your permission.</p>
+      <p>We may use email verification codes, two-factor authentication and recovery keys to protect your account. Keep recovery keys private and stored somewhere safe. A verification code or recovery key should never be shared with another person.</p>
+    </section>
+
+    <section>
+      <h2>3. Software licences</h2>
+      <p>Attozip software is licensed, not sold. Your permitted use depends on the plan or licence you obtain and the terms shown at the time of purchase.</p>
+      <ul>
+        <li><strong>Free access:</strong> subject to the usage, device and personal-use limits shown on the website or in the software.</li>
+        <li><strong>Pro access:</strong> the one-time lifetime licence, activation allowance and commercial-use permissions are those stated on the purchase page when you buy.</li>
+      </ul>
+      <p>Subject to your licence, you may install and use the software on the permitted number of devices. You may not share, resell, sublicense or redistribute licence keys or paid access unless we expressly permit it in writing.</p>
+    </section>
+
+    <section>
+      <h2>4. Acceptable use</h2>
+      <p>You agree not to misuse the website, account services or software. In particular, you must not:</p>
+      <ul>
+        <li>Use the services unlawfully or infringe another person's rights.</li>
+        <li>Copy, modify, reverse engineer or attempt to bypass technical or licence restrictions, except where applicable law does not allow that restriction.</li>
+        <li>Distribute malware, interfere with the website or attempt to access systems or accounts without authorisation.</li>
+        <li>Abuse account, verification, payment or download systems, or misrepresent your identity or licence status.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. Your files and backups</h2>
+      <p>You remain responsible for the images and other files you choose to process, including having the rights and permissions needed to use them. You retain your rights to your original files. You are also responsible for keeping suitable backups before processing, converting, moving or deleting files.</p>
+      <p>Image results can vary depending on the source file, settings, hardware and workflow. You should review important output files before relying on them.</p>
+    </section>
+
+    <section>
+      <h2>6. Purchases and payments</h2>
+      <p>Prices, currency, licence scope and applicable taxes are displayed during purchase. Payments are processed through the payment provider shown at checkout. A purchase is not complete until the payment has been confirmed and the corresponding licence has been activated.</p>
+      <p>Any refund or cancellation rights will be governed by the purchase terms displayed at checkout and applicable consumer law. Nothing in these terms removes rights that cannot legally be excluded.</p>
+    </section>
+
+    <section>
+      <h2>7. Updates and availability</h2>
+      <p>We may update, improve, suspend or discontinue parts of the website, software or services. We may release software updates, security fixes or changes to features. Some updates may be needed for continued compatibility, security or service operation.</p>
+    </section>
+
+    <section>
+      <h2>8. Intellectual property</h2>
+      <p>Attozip and its licensors own the website, software, branding, designs, documentation and related intellectual property, except for content owned by others or files you provide. These terms do not transfer ownership to you. You receive only the usage rights granted by your applicable licence.</p>
+    </section>
+
+    <section>
+      <h2>9. Disclaimers and liability</h2>
+      <p>To the extent permitted by law, the website and services are provided on an "as available" basis. We do not promise that they will always be uninterrupted, error-free or compatible with every system or file. You should keep backups and use the software in a way that is appropriate for your work.</p>
+      <p>To the extent permitted by law, Attozip will not be liable for indirect, incidental, special or consequential loss, or loss of data, profits or business arising from use of the services. Nothing in these terms excludes liability that cannot legally be excluded or limited.</p>
+    </section>
+
+    <section>
+      <h2>10. Suspension or termination</h2>
+      <p>We may suspend or restrict access where reasonably necessary to protect users, investigate suspected misuse, comply with law or enforce these terms. You may stop using the services at any time. Ending use of the services does not remove obligations or rights that by their nature continue.</p>
+    </section>
+
+    <section>
+      <h2>11. Changes to these terms</h2>
+      <p>We may revise these terms as our services or legal requirements change. The updated version will be posted on this page with a revised date. Your continued use after the updated terms take effect means you accept them, to the extent permitted by law.</p>
+    </section>
+
+    <section>
+      <h2>12. Governing law and contact</h2>
+      <p>These terms are governed by the applicable laws of India, subject to any mandatory consumer protections that apply to you.</p>
+      <p>Questions about these terms can be sent to <a href="mailto:contact@attozip.com">contact@attozip.com</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 Attozip</span>
+    <nav class="footer-links" aria-label="Legal pages">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html" aria-current="page">Terms of Service</a>
+      <a href="mailto:contact@attozip.com">Contact</a>
+    </nav>
+  </footer>
+</body>
+</html>
